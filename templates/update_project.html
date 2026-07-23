@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Update Project</title>
+
+</head>
+
+<body>
+
+    <h1>Update Project</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Project Name</label>
+
+        <br>
+
+        <input
+            type="text"
+            name="project_name"
+            value="{{ project.project_name }}">
+
+        <br><br>
+
+        <label>Description</label>
+
+        <br>
+
+        <textarea
+            name="description"
+            rows="5"
+            cols="40">{{ project.description }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+
+            Update Project
+
+        </button>
+
+    </form>
+
+</body>
+
+</html>

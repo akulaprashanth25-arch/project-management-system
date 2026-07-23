@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List</title>
+</head>
+<body>
+
+<h1>Task List</h1>
+
+<a href="{% url 'create_task' %}">Create New Task</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Project</th>
+        <th>Task Name</th>
+        <th>Description</th>
+        <th>Assigned To</th>
+        <th>Status</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for task in tasks %}
+
+    <tr>
+
+        <td>{{ task.id }}</td>
+
+        <td>{{ task.project.project_name }}</td>
+
+        <td>{{ task.task_name }}</td>
+
+        <td>{{ task.description }}</td>
+
+        <td>{{ task.assigned_to.username }}</td>
+
+        <td>{{ task.status }}</td>
+
+        <td>
+            <a href="{% url 'update_task' task.id %}">
+                Update
+            </a>
+        </td>
+
+        <td>
+            <a href="{% url 'delete_task' task.id %}">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="8">
+            No Tasks Available
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="{% url 'home' %}">
+    Back To Home
+</a>
+
+</body>
+</html>

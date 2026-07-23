@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Detail</title>
+</head>
+<body>
+
+    <h1>Project Details</h1>
+
+    <h2>{{ project.project_name }}</h2>
+
+    <p>
+        <strong>Description:</strong>
+        {{ project.description }}
+    </p>
+
+    <p>
+        <strong>Created By:</strong>
+        {{ project.created_by }}
+    </p>
+
+    <hr>
+
+    <h2>Issues</h2>
+
+    {% if issues %}
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Issue Title</th>
+                <th>Status</th>
+            </tr>
+
+            {% for issue in issues %}
+
+            <tr>
+                <td>{{ issue.title }}</td>
+                <td>{{ issue.status }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <h3>No Issues Found</h3>
+
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Update Issue</title>
+</head>
+
+<body>
+
+<h1>Update Issue</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Issue Title</label><br>
+
+<input
+type="text"
+name="issue_title"
+value="{{ issue.issue_title }}">
+
+<br><br>
+
+<label>Description</label><br>
+
+<textarea name="description">{{ issue.description }}</textarea>
+
+<br><br>
+
+<label>Project</label><br>
+
+<select name="project">
+
+{% for project in projects %}
+
+<option
+value="{{ project.id }}"
+{% if project.id == issue.project.id %}
+selected
+{% endif %}
+>
+
+{{ project.project_name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">
+
+Update Issue
+
+</button>
+
+</form>
+
+</body>
+
+</html>

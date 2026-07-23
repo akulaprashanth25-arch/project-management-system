@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Issue</title>
+</head>
+
+<body>
+
+<h1>Create Issue</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Issue Title</label><br>
+
+<input type="text" name="issue_title">
+
+<br><br>
+
+<label>Description</label><br>
+
+<textarea name="description"></textarea>
+
+<br><br>
+
+<label>Project</label><br>
+
+<select name="project">
+
+{% for project in projects %}
+
+<option value="{{ project.id }}">
+{{ project.project_name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">
+
+Create Issue
+
+</button>
+
+</form>
+
+</body>
+
+</html>

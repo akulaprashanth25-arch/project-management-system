@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Issue List</title>
+</head>
+
+<body>
+
+<h1>Issue List</h1>
+
+<a href="/create-issue/">
+
+Create New Issue
+
+</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+
+<th>ID</th>
+
+<th>Issue</th>
+
+<th>Description</th>
+
+<th>Project</th>
+
+<th>Created By</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for issue in issues %}
+
+<tr>
+
+<td>{{ issue.id }}</td>
+
+<td>{{ issue.issue_title }}</td>
+
+<td>{{ issue.description }}</td>
+
+<td>{{ issue.project.project_name }}</td>
+
+<td>{{ issue.created_by.username }}</td>
+
+<td>
+
+<a href="/update-issue/{{ issue.id }}/">
+
+Edit
+
+</a>
+
+|
+
+<a href="/delete-issue/{{ issue.id }}/">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6">
+
+No Issues Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

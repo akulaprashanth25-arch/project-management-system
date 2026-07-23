@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Task</title>
+</head>
+<body>
+
+<h1>Update Task</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Project</label>
+
+    <select name="project">
+
+        {% for project in projects %}
+
+        <option value="{{ project.id }}"
+        {% if project.id == task.project.id %}
+            selected
+        {% endif %}>
+
+            {{ project.project_name }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Assign User</label>
+
+    <select name="assigned_to">
+
+        {% for user in users %}
+
+        <option value="{{ user.id }}"
+        {% if user.id == task.assigned_to.id %}
+            selected
+        {% endif %}>
+
+            {{ user.username }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Task Name</label>
+
+    <input
+        type="text"
+        name="task_name"
+        value="{{ task.task_name }}"
+    >
+
+    <br><br>
+
+    <label>Description</label>
+
+    <textarea
+        name="description"
+        rows="5"
+        cols="40"
+    >{{ task.description }}</textarea>
+
+    <br><br>
+
+    <label>Status</label>
+
+    <select name="status">
+
+        <option value="Pending"
+        {% if task.status == "Pending" %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="In Progress"
+        {% if task.status == "In Progress" %}selected{% endif %}>
+            In Progress
+        </option>
+
+        <option value="Completed"
+        {% if task.status == "Completed" %}selected{% endif %}>
+            Completed
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Update Task
+    </button>
+
+</form>
+
+</body>
+</html>

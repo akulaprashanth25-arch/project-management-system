@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Project</title>
+
+</head>
+
+<body>
+
+    <h1>Create Project</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Project Name</label>
+
+        <br>
+
+        <input type="text" name="project_name">
+
+        <br><br>
+
+        <label>Description</label>
+
+        <br>
+
+        <textarea
+            name="description"
+            rows="5"
+            cols="40">
+        </textarea>
+
+        <br><br>
+
+        <button type="submit">
+
+            Create Project
+
+        </button>
+
+    </form>
+
+</body>
+
+</html>
